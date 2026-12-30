@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이다하의 홈페이지</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #fff8ec;
+            --cream-deep: #f6ead3;
+            --tuxedo: #2b2522;
+            --white: #ffffff;
+            --cheese: #f2a03d;
+            --cheese-dark: #cc7424;
+            --cheese-light: #fbd9a8;
+            --pink: #f4a3a8;
+            --text-soft: #7a6a5d;
+            --round: "Jua", "Malgun Gothic", sans-serif;
+            --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* 크림색 바탕 + 은은한 발자국 무늬 */
+            background-color: var(--cream);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23f2a03d' opacity='0.08'%3E%3Cellipse cx='30' cy='38' rx='8' ry='7'/%3E%3Ccircle cx='20' cy='27' r='3.5'/%3E%3Ccircle cx='27' cy='22' r='3.5'/%3E%3Ccircle cx='35' cy='22' r='3.5'/%3E%3Ccircle cx='41' cy='28' r='3.5'/%3E%3C/g%3E%3Cg fill='%232b2522' opacity='0.045'%3E%3Cellipse cx='88' cy='96' rx='8' ry='7'/%3E%3Ccircle cx='78' cy='85' r='3.5'/%3E%3Ccircle cx='85' cy='80' r='3.5'/%3E%3Ccircle cx='93' cy='80' r='3.5'/%3E%3Ccircle cx='99' cy='86' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+            color: var(--tuxedo);
+            font-family: var(--body);
+            line-height: 1.7;
+        }
+
+        /* ---------- 상단 소개 ---------- */
+        header {
+            text-align: center;
+            padding: 56px 20px 44px;
+        }
+
+        .cats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+
+        .cats svg {
+            width: 110px;
+            height: 110px;
+            transform-origin: 50% 90%;
+            animation: wiggle 3.2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .cats svg:nth-child(2) {
+            animation-delay: -1.6s;
+        }
+
+        .cats svg:hover {
+            animation: hop 0.6s ease;
+        }
+
+        /* 고양이 살랑살랑 */
+        @keyframes wiggle {
+            0%, 60%, 100% { transform: rotate(0deg); }
+            70% { transform: rotate(-7deg); }
+            80% { transform: rotate(6deg); }
+            90% { transform: rotate(-3deg); }
+        }
+
+        /* 마우스 올리면 콩 하고 점프 */
+        @keyframes hop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-14px) scale(1.05, 0.97); }
+            70% { transform: translateY(0) scale(1.06, 0.92); }
+        }
+
+        header h1 {
+            font-family: var(--round);
+            font-weight: 400;
+            font-size: 2.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* 이름 반짝반짝 */
+        .name {
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(110deg, var(--cheese) 0%, var(--cheese) 40%, #ffe7b8 50%, var(--cheese) 60%, var(--cheese-dark) 100%);
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from { background-position: 100% 0; }
+            to { background-position: -150% 0; }
+        }
+
+        .name::before,
+        .name::after {
+            content: "✦";
+            position: absolute;
+            color: var(--cheese);
+            font-size: 0.9rem;
+            animation: twinkle 1.8s ease-in-out infinite;
+        }
+
+        .name::before {
+            top: -6px;
+            left: -14px;
+        }
+
+        .name::after {
+            bottom: 2px;
+            right: -16px;
+            font-size: 0.7rem;
+            animation-delay: -0.9s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(45deg); }
+        }
+
+        /* 말풍선 한 줄 소개 */
+        .tagline {
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 22px;
+            background: var(--white);
+            border: 2px solid var(--tuxedo);
+            border-radius: 999px;
+            font-size: 1.1rem;
+            box-shadow: 3px 3px 0 var(--cheese-light);
+        }
+
+        .tagline::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            background: var(--white);
+            border-left: 2px solid var(--tuxedo);
+            border-top: 2px solid var(--tuxedo);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        /* 치즈 고양이 줄무늬 구분선 */
+        .stripe {
+            height: 14px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cheese) 0 28px,
+                var(--cheese-light) 28px 56px
+            );
+        }
+
+        /* ---------- 카드 ---------- */
+        main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 64px 20px 72px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 44px 28px;
+        }
+
+        .card {
+            --ear: var(--tuxedo);
+            --head: var(--tuxedo);
+            --head-text: var(--white);
+            --shadow: var(--tuxedo);
+            position: relative;
+            isolation: isolate;
+            background: var(--white);
+            border: 2px solid var(--tuxedo);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0 var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card.cheese {
+            --ear: var(--cheese);
+            --head: var(--cheese);
+            --head-text: var(--tuxedo);
+            --shadow: var(--cheese);
+        }
+
+        /* 카드 위 고양이 귀 */
+        .card::before,
+        .card::after {
+            content: "";
+            position: absolute;
+            top: -13px;
+            z-index: -1;
+            width: 30px;
+            height: 30px;
+            background: var(--ear);
+            border: 2px solid var(--tuxedo);
+            border-radius: 7px 2px;
+            transition: transform 0.25s ease;
+        }
+
+        .card::before {
+            left: 26px;
+            transform: rotate(45deg);
+        }
+
+        .card::after {
+            right: 26px;
+            transform: rotate(45deg);
+        }
+
+        /* 마우스 올리면 살짝 떠오르고 귀가 쫑긋 */
+        .card:hover {
+            transform: translate(-3px, -5px);
+            box-shadow: 10px 12px 0 var(--shadow);
+        }
+
+        .card:hover::before {
+            transform: rotate(35deg) translateY(-3px);
+        }
+
+        .card:hover::after {
+            transform: rotate(55deg) translateY(-3px);
+        }
+
+        .card h2 {
+            font-family: var(--round);
+            font-weight: 400;
+            background: var(--head);
+            color: var(--head-text);
+            font-size: 1.2rem;
+            padding: 12px 22px;
+            border-radius: 21px 21px 0 0;
+        }
+
+        .card .body {
+            padding: 20px 22px 24px;
+        }
+
+        .card.wide {
+            grid-column: 1 / -1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .tags li {
+            border: 2px solid var(--tuxedo);
+            border-radius: 999px;
+            padding: 6px 16px;
+            transition: transform 0.2s;
+        }
+
+        .tags li:nth-child(1) { background: var(--cream-deep); }
+        .tags li:nth-child(2) { background: var(--cheese-light); }
+        .tags li:nth-child(3) { background: #fde1e3; }
+
+        .tags li:hover {
+            transform: translateY(-3px) rotate(-3deg);
+        }
+
+        .idol {
+            list-style: none;
+        }
+
+        .idol li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .idol li + li {
+            margin-top: 12px;
+        }
+
+        .idol .label {
+            font-size: 0.8rem;
+            background: var(--cream-deep);
+            border-radius: 999px;
+            padding: 2px 12px;
+            color: var(--text-soft);
+        }
+
+        .idol strong {
+            font-family: var(--round);
+            font-weight: 400;
+            font-size: 1.25rem;
+        }
+
+        .big {
+            font-family: var(--round);
+            font-size: 1.25rem;
+        }
+
+        .sub {
+            margin-top: 6px;
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        /* ---------- 사진첩 ---------- */
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .photos figure {
+            text-align: center;
+        }
+
+        .photo-frame {
+            overflow: hidden;
+            border-radius: 20px;
+            border: 2px solid var(--tuxedo);
+            box-shadow: 4px 4px 0 var(--cheese-light);
+        }
+
+        .photo-frame img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        /* 마우스 올리면 사진 살짝 확대 */
+        .photo-frame:hover img {
+            transform: scale(1.08);
+        }
+
+        .photos figcaption {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 2px 16px;
+            font-family: var(--round);
+            font-size: 1.2rem;
+            background: var(--cream-deep);
+            border-radius: 999px;
+        }
+
+        /* ---------- 스크롤하면 스르륵 등장 ---------- */
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            transition-delay: var(--delay, 0s);
+        }
+
+        .js .reveal.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* 등장이 끝난 카드는 hover 효과가 바로 반응하도록 */
+        .js .card.reveal.show {
+            transition: opacity 0.7s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* ---------- 푸터 ---------- */
+        footer {
+            text-align: center;
+            padding: 28px 20px 40px;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        .paws span {
+            display: inline-block;
+            margin: 0 4px;
+            animation: step 1.8s ease-in-out infinite;
+        }
+
+        .paws span:nth-child(2) { animation-delay: 0.3s; }
+        .paws span:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes step {
+            0%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+
+        /* 움직임을 줄이고 싶은 사용자 배려 */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+</head>
+<body>
+    <header>
+        <div class="cats" aria-hidden="true">
+            <!-- 턱시도 고양이 마롱이 -->
+            <svg viewBox="0 0 100 100">
+                <!-- 귀 -->
+                <path d="M17 48 L23 8 L47 30 Z" fill="#2b2522" stroke="#2b2522" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M83 48 L77 8 L53 30 Z" fill="#2b2522" stroke="#2b2522" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M24 38 L27 18 L39 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M76 38 L73 18 L61 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 얼굴 -->
+                <ellipse cx="50" cy="60" rx="40" ry="34" fill="#2b2522"/>
+                <!-- 흰 무늬 -->
+                <path d="M50 36 Q46 50 42 58 Q26 64 20 76 Q28 94 50 94 Q72 94 80 76 Q74 64 58 58 Q54 50 50 36 Z" fill="#ffffff"/>
+                <!-- 눈 (연두빛 초록) -->
+                <circle cx="33" cy="56" r="8" fill="#a9c46c"/>
+                <circle cx="67" cy="56" r="8" fill="#a9c46c"/>
+                <ellipse cx="33" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <ellipse cx="67" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <circle cx="35" cy="54" r="2" fill="#ffffff"/>
+                <circle cx="69" cy="54" r="2" fill="#ffffff"/>
+                <!-- 볼터치 -->
+                <ellipse cx="35" cy="76" rx="6" ry="3.5" fill="#f4a3a8" opacity="0.8"/>
+                <ellipse cx="65" cy="76" rx="6" ry="3.5" fill="#f4a3a8" opacity="0.8"/>
+                <!-- 코와 입 -->
+                <ellipse cx="50" cy="70" rx="3.5" ry="2.5" fill="#e8909a"/>
+                <path d="M43 75 Q46.5 79 50 75 Q53.5 79 57 75" stroke="#2b2522" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <!-- 치즈 고양이 누룽이 -->
+            <svg viewBox="0 0 100 100">
+                <!-- 귀 -->
+                <path d="M17 48 L23 8 L47 30 Z" fill="#f2a03d" stroke="#f2a03d" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M83 48 L77 8 L53 30 Z" fill="#f2a03d" stroke="#f2a03d" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M24 38 L27 18 L39 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M76 38 L73 18 L61 30 Z" fill="#f4a3a8" stroke="#f4a3a8" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 얼굴 -->
+                <ellipse cx="50" cy="60" rx="40" ry="34" fill="#f2a03d"/>
+                <!-- 이마 줄무늬 -->
+                <path d="M40 31 Q42 37 44 42 M50 28 L50 42 M60 31 Q58 37 56 42" stroke="#cc7424" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <!-- 볼 줄무늬 -->
+                <path d="M12 58 Q18 59 22 61 M12 66 Q17 66 21 67 M88 58 Q82 59 78 61 M88 66 Q83 66 79 67" stroke="#cc7424" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- 입 주변 -->
+                <ellipse cx="50" cy="77" rx="17" ry="12" fill="#fde6c8"/>
+                <!-- 눈 (노란빛 초록) -->
+                <circle cx="33" cy="56" r="8" fill="#c4c35c"/>
+                <circle cx="67" cy="56" r="8" fill="#c4c35c"/>
+                <ellipse cx="33" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <ellipse cx="67" cy="57" rx="3.5" ry="5" fill="#2b2522"/>
+                <circle cx="35" cy="54" r="2" fill="#ffffff"/>
+                <circle cx="69" cy="54" r="2" fill="#ffffff"/>
+                <!-- 볼터치 -->
+                <ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#f08a95" opacity="0.55"/>
+                <ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#f08a95" opacity="0.55"/>
+                <!-- 코와 입 (살구빛 코) -->
+                <ellipse cx="50" cy="71" rx="3.5" ry="2.5" fill="#e59272"/>
+                <path d="M43 76 Q46.5 80 50 76 Q53.5 80 57 76" stroke="#2b2522" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1>안녕하세요, <span class="name">이다하</span>입니다</h1>
+        <p class="tagline">하루 한 발자국 나아가는 이다하입니다</p>
+    </header>
+
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+        <section class="card reveal">
+            <h2>🐾 좋아하는 것들</h2>
+            <div class="body">
+                <ul class="tags">
+                    <li>🎮 게임</li>
+                    <li>🐈 고양이</li>
+                    <li>🍰 디저트</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card cheese reveal" style="--delay: 0.12s;">
+            <h2>⭐ My Idol</h2>
+            <div class="body">
+                <ul class="idol">
+                    <li><span class="label">가수</span> <strong>에스파</strong></li>
+                    <li><span class="label">배우</span> <strong>서강준</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card cheese reveal">
+            <h2>🔬 관심 있는 분야</h2>
+            <div class="body">
+                <p class="big">과학</p>
+                <p class="sub">과학관에 놀러 가는 걸 좋아해요.</p>
+            </div>
+        </section>
+
+        <section class="card reveal" style="--delay: 0.12s;">
+            <h2>🌱 장래 희망</h2>
+            <div class="body">
+                <p class="big">고양이와 함께하는 직장인</p>
+                <p class="sub">퇴근하면 고양이가 반겨 주는 하루를 꿈꿔요.</p>
+            </div>
+        </section>
+
+        <section class="card wide reveal">
+            <h2>🐈 고양이 사진첩</h2>
+            <div class="body">
+                <div class="photos">
+                    <figure>
+                        <div class="photo-frame">
+                            <img src="images/tuxedo-cat.png" style="object-position: center top;" alt="의자 위에 앉아 있는 턱시도 고양이 마롱이">
+                        </div>
+                        <figcaption>마롱이 🖤🤍</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="photo-frame">
+                            <img src="images/cheese-cat.png" alt="카메라를 바라보는 치즈 고양이 누룽이">
+                        </div>
+                        <figcaption>누룽이 🧡</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="stripe" aria-hidden="true"></div>
+
+    <footer>
+        <p class="paws" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span></p>
+        <p>© 2026 이다하</p>
+    </footer>
+
+    <script>
+        // 스크롤해서 화면에 들어온 카드를 스르륵 보여 준다
+        const revealItems = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealItems.forEach((item) => observer.observe(item));
+        } else {
+            revealItems.forEach((item) => item.classList.add("show"));
+        }
+    </script>
+</body>
+</html>
